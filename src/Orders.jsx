@@ -6,8 +6,8 @@ const blankItem=()=>({sku:'',style:'',category:'',size:'',colour:'',quantity:1,u
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
 const today=()=>new Date().toISOString().slice(0,10);
 const blankOrder=brand=>({brand_id:brand||'',customer_id:'',new_customer_name:'',new_customer_phone:'',new_customer_email:'',enquiry_id:'',order_date:today(),channel:'WhatsApp',market:'Domestic',order_type:'Made to Order',order_status:'Confirmed',payment_status:'Unpaid',delivery_status:'Pending Dispatch',committed_delivery_date:'',discount:0,tax:0,shipping:0,external_reference:'',remarks:''});
-export default function Orders({db,brands,customers,setCustomers,enquiries,orders,setOrders,items,setItems,notify}){
- const [showForm,setShowForm]=useState(false),[selected,setSelected]=useState(null),[search,setSearch]=useState(''),[status,setStatus]=useState('all'),[form,setForm]=useState(blankOrder(brands[0]?.id)),[lines,setLines]=useState([blankItem()]),[saving,setSaving]=useState(false);
+export default function Orders({db,brands,customers,setCustomers,enquiries,orders,setOrders,items,setItems,notify,openCreate=false}){
+ const [showForm,setShowForm]=useState(openCreate),[selected,setSelected]=useState(null),[search,setSearch]=useState(''),[status,setStatus]=useState('all'),[form,setForm]=useState(blankOrder(brands[0]?.id)),[lines,setLines]=useState([blankItem()]),[saving,setSaving]=useState(false);
  const subtotal=lines.reduce((s,x)=>s+(Number(x.quantity)||0)*(Number(x.unit_price)||0),0),total=Math.max(0,subtotal-Number(form.discount||0)+Number(form.tax||0)+Number(form.shipping||0));
  const filtered=useMemo(()=>orders.filter(o=>(status==='all'||o.order_status===status)&&(!search||[o.order_number,o.customers?.full_name,o.external_reference].some(v=>(v||'').toLowerCase().includes(search.toLowerCase())))),[orders,status,search]);
  const start=()=>{setForm(blankOrder(brands[0]?.id));setLines([blankItem()]);setShowForm(true);setSelected(null)};
