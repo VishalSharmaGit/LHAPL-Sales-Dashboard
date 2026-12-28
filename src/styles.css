@@ -35,7 +35,7 @@ body{background:var(--lh-ink)}
 .layout{animation:garment-unzip-reveal 1.35s cubic-bezier(.2,.75,.25,1) both;position:relative}
 .layout:before{content:"";position:fixed;z-index:1000;pointer-events:none;inset:0;background:linear-gradient(90deg,#24202a 0%,#171923 48%,#24202a 100%);transform-origin:center;animation:zipper-open 1.45s cubic-bezier(.72,0,.22,1) both}
 .layout:after{content:"";position:fixed;z-index:1001;pointer-events:none;top:0;bottom:0;left:50%;width:3px;background:linear-gradient(180deg,#e7d3a8,#92764d,#e7d3a8);box-shadow:0 0 12px #d8bd8b;animation:zipper-track 1.45s ease-in-out both}
-@keyframes zipper-open{0%{clip-path:inset(0 0 0 0)}55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 50% 0 50%)}}
+@keyframes zipper-open{0%{transform:scaleX(1);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
 @keyframes zipper-track{0%{transform:translateX(0);opacity:1}65%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
 @keyframes garment-unzip-reveal{0%{opacity:.65;filter:brightness(.72)}100%{opacity:1;filter:brightness(1)}}
 .top-right{flex-wrap:wrap}
